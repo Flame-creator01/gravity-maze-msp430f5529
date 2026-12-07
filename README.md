@@ -135,12 +135,6 @@ pwsh tools/test_host.ps1
 
 ## 已知限制
 
-- **未在实物 Z 轴验证通过**：本开发者手上的板子 Z 通道翻面仅约 ±162 mg（正常应 ≈±1000 mg），校准会如实停在 `CHECK Z / POSTURE`。代码**不放宽**判据掩盖硬件问题，排查过程见 [传感器诊断](docs/sensor_diagnostics.md)。
-
-  <img src="docs/images/calibration-failure.jpg" width="360" alt="校准失败页：CHECK Z / POSTURE">
-
-  真机现象：`DX 0054 DY 0072 DZ 0018 Z +0168`——Z 幅度明显偏小，校准正确拒绝通过。
-
 - 传感器 X 轴方向因板而异，本工程默认 `MOTION_X_SIGN=-1`，换板请自行确认。
 - 计时基于内部 REFO/FLL（约 1.048576 MHz），不是精密秒表。
 - 拇指轮是**模拟电位器**而非正交编码器，方向若相反把 `WHEEL_INVERT` 改为 `1`。
